@@ -9,6 +9,8 @@
 :root{
   --green:#39ff88;
   --pink:#ff4d9d;
+  --gold:#ffd166;
+  --cyan:#00f0ff;
   --bg:#020805;
 }
 *{box-sizing:border-box}
@@ -82,6 +84,100 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
 .tr{top:42px;right:14px;border-top:1px solid;border-right:1px solid}
 .bl{bottom:15px;left:14px;border-bottom:1px solid;border-left:1px solid}
 .br{bottom:15px;right:14px;border-bottom:1px solid;border-right:1px solid}
+
+/* ================= PREMIUM STICKERS ================= */
+.sticker-layer{
+  position:absolute;inset:0;pointer-events:none;z-index:6;
+  overflow:hidden;
+}
+.sticker{
+  position:absolute;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:2.5px solid #fff;
+  border-radius:16px;
+  padding:6px 10px;
+  font-weight:900;
+  letter-spacing:1px;
+  white-space:nowrap;
+  box-shadow:
+    0 10px 24px rgba(0,0,0,.55),
+    0 0 18px rgba(255,255,255,.22),
+    inset 0 1px 0 rgba(255,255,255,.6);
+  transform-origin:center;
+  animation:stickerFloat 4.5s ease-in-out infinite alternate;
+  will-change:transform;
+}
+.sticker:before{
+  content:"";position:absolute;inset:0;border-radius:13px;
+  background:linear-gradient(120deg,transparent 20%,rgba(255,255,255,.42) 45%,transparent 70%);
+  background-size:220% 100%;
+  animation:stickerShine 4.2s linear infinite;
+  pointer-events:none;
+}
+@keyframes stickerShine{to{background-position:-220% 0}}
+@keyframes stickerFloat{
+  from{transform:translateY(0) rotate(var(--rot,-8deg)) scale(1)}
+  to{transform:translateY(-9px) rotate(calc(var(--rot,-8deg) + 4deg)) scale(1.05)}
+}
+
+/* Sticker 1: Holographic VIP Heart */
+.st-vip{
+  top:10%;left:3%;
+  background:linear-gradient(135deg,#ff4d9d,#ff9ccf 45%,#ffd166 100%);
+  color:#2a0013;
+  font-size:10px;
+  --rot:-11deg;
+  text-shadow:0 1px 0 rgba(255,255,255,.5);
+}
+
+/* Sticker 2: Gold Queen Crown */
+.st-queen{
+  top:14%;right:2%;
+  background:linear-gradient(135deg,#ffe08a,#ffb700 50%,#ff7a59 100%);
+  color:#2e1400;
+  font-size:10px;
+  --rot:10deg;
+  animation-delay:.6s;
+}
+
+/* Sticker 3: 3D Sparkle Badge */
+.st-stun{
+  bottom:19%;left:2%;
+  background:linear-gradient(135deg,#39ff88,#00f0ff 55%,#39ff88 100%);
+  color:#002614;
+  font-size:10px;
+  --rot:-7deg;
+  animation-delay:1.1s;
+}
+
+/* Sticker 4: 100% CUTE Cloud Pill */
+.st-cute{
+  bottom:12%;right:3%;
+  background:linear-gradient(135deg,#ffffff,#e8fff2 50%,#ffd3e6 100%);
+  color:#3a0022;
+  font-size:9.5px;
+  --rot:8deg;
+  border-radius:999px;
+  padding:6px 12px;
+  animation-delay:1.6s;
+}
+
+/* Sticker inner small svg icon */
+.sticker svg{width:14px;height:14px;margin-right:4px;flex:0 0 auto;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+
+/* Mobile tweak so stickers don't crowd */
+@media(max-width:480px){
+  .st-vip{top:9%;left:1.5%;font-size:8.5px;padding:4px 7px}
+  .st-queen{top:12%;right:1.5%;font-size:8.5px;padding:4px 7px}
+  .st-stun{bottom:21%;left:1.5%;font-size:8.5px;padding:4px 7px}
+  .st-cute{bottom:15%;right:1.5%;font-size:8px;padding:4px 8px}
+}
+@media(max-height:700px){
+  .st-vip{top:7%}
+  .st-queen{top:9%}
+  .st-stun{bottom:24%}
+  .st-cute{bottom:18%}
+}
 
 .wrap{
   width:min(760px,94vw);padding:22px 15px 28px;
@@ -251,6 +347,7 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
   backdrop-filter:blur(6px);
   -webkit-backdrop-filter:blur(6px);
   box-shadow:0 0 30px rgba(57,255,136,.12),inset 0 0 22px rgba(57,255,136,.04);
+  position:relative;
 }
 .hiddenWish.show{
   display:block;
@@ -261,9 +358,27 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
   to{opacity:1;transform:none}
 }
 
-/* ============ NEW AMAZING ADDITIONS ============ */
+/* VIP Wax Seal Sticker inside wish */
+.holo-seal{
+  position:absolute;top:-16px;right:-12px;
+  width:56px;height:56px;border-radius:50%;
+  background:conic-gradient(from 0deg,#ff4d9d,#ffd166,#39ff88,#00f0ff,#ff4d9d);
+  display:grid;place-items:center;
+  border:2.5px solid #fff;
+  box-shadow:0 8px 20px rgba(0,0,0,.55),0 0 18px rgba(255,77,157,.5);
+  animation:sealSpin 6s linear infinite;
+  pointer-events:none;
+}
+.holo-seal:after{
+  content:"VIP ♥";
+  position:absolute;inset:6px;border-radius:50%;
+  background:rgba(4,10,6,.88);
+  display:grid;place-items:center;
+  font:bold 9px Consolas,monospace;color:#ffd3e6;letter-spacing:.5px;
+}
+@keyframes sealSpin{to{transform:rotate(360deg)}}
 
-/* Burst sparks from button */
+/* ============ BURST + EFFECTS ============ */
 .spark{
   position:absolute;pointer-events:none;z-index:20;
   will-change:transform,opacity;
@@ -279,7 +394,17 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
   }
 }
 
-/* Ambient floating hearts */
+/* Premium mini sticker burst item */
+.p-sticker{
+  position:absolute;pointer-events:none;z-index:21;
+  padding:4px 8px;border-radius:10px;
+  border:2px solid #fff;
+  font:900 9px Consolas,monospace;letter-spacing:.6px;
+  box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.6);
+  will-change:transform,opacity;
+  animation:burst 1.8s cubic-bezier(.15,.9,.25,1) forwards;
+}
+
 .ambient-heart{
   position:absolute;bottom:-40px;pointer-events:none;z-index:1;
   font-size:14px;color:#ff4d9d;opacity:0;
@@ -294,7 +419,6 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
   100%{opacity:0;transform:translateY(-112vh) scale(1.2) rotate(28deg)}
 }
 
-/* Mouse cursor sparkle trail */
 .trail-dot{
   position:fixed;pointer-events:none;z-index:9998;
   font-size:12px;will-change:transform,opacity;
@@ -305,7 +429,6 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
   100%{opacity:0;transform:translate(-50%,-50%) scale(.15) rotate(90deg)}
 }
 
-/* Screen flash on unlock */
 .flash{
   position:fixed;inset:0;z-index:40;pointer-events:none;
   background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),
@@ -317,7 +440,6 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
   100%{opacity:0}
 }
 
-/* Button ripple */
 .ripple{
   position:absolute;border-radius:50%;pointer-events:none;
   background:rgba(57,255,136,.42);
@@ -358,6 +480,29 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
   <div class="matrix" id="matrix" aria-hidden="true"></div>
   <div class="scanlines" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
+
+  <!-- PREMIUM STICKERS LAYER -->
+  <div class="sticker-layer" aria-hidden="true">
+    <div class="sticker st-vip">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.5-4.6-9.7-9.2C.7 8.4 3 4.5 6.8 4.5c2.1 0 3.9 1.2 5.2 3 1.3-1.8 3.1-3 5.2-3 3.8 0 6.1 3.9 4.5 7.3C19.5 16.4 12 21 12 21Z" fill="#fff"/></svg>
+      VIP ♥ CUTIE
+    </div>
+
+    <div class="sticker st-queen">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M3 8l4.5 3L12 4l4.5 7L21 8l-2 10H5L3 8Z" fill="#fff"/><circle cx="12" cy="6" r="1.5" fill="#fff"/></svg>
+      QUEEN 👑
+    </div>
+
+    <div class="sticker st-stun">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.6 6.3L21 11l-6.4 2.7L12 20l-2.6-6.3L3 11l6.4-2.7L12 2Z" fill="#fff"/></svg>
+      STUNNING ✨
+    </div>
+
+    <div class="sticker st-cute">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#fff"/><path d="M8.5 14c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2" stroke="#3a0022" stroke-width="1.8" stroke-linecap="round"/></svg>
+      100% CUTE
+    </div>
+  </div>
 
   <div class="hud">
     <span>STARDUST // EYE_PROTOCOL v3.0</span>
@@ -405,6 +550,7 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
     </button>
 
     <div class="hiddenWish" id="wish">
+      <div class="holo-seal" aria-hidden="true"></div>
       ACCESS GRANTED ♥<br><br>
       May 2027 give you everything you quietly wish for — soft mornings, loud laughter,
       dreams that arrive early, and people who love you the way you deserve.
@@ -414,7 +560,7 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
 
   </section>
 </main>
-  <script>
+<script>
 (function(){
   "use strict";
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -667,7 +813,6 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
     var frame = 0;
     var totalFrames = 34;
 
-    // start after the reveal animation kicks in
     setTimeout(function(){
       var iv = setInterval(function(){
         frame++;
@@ -714,7 +859,6 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
       setTimeout(function(){ s.remove(); }, dur * 1000 + 500);
     }
 
-    // initial few, then keep spawning
     for (var i = 0; i < 4; i++) setTimeout(spawn, i * 900);
     setInterval(spawn, 2200);
   })();
@@ -743,7 +887,6 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
       var now = performance.now();
       var dx = x - lastX, dy = y - lastY;
       var dist = Math.sqrt(dx*dx + dy*dy);
-      // throttle: spawn only if moved far enough OR enough time passed
       if (dist < 12 && now - lastT < 40) return;
       lastX = x; lastY = y; lastT = now;
       spawn(x, y);
@@ -759,7 +902,7 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
     }, {passive:true});
   })();
 
-  /* ---------- WISH + BURST + FLASH + RIPPLE ---------- */
+  /* ---------- WISH + PREMIUM STICKER BURST ---------- */
   (function(){
     var btn = document.getElementById('unlock');
     var wish = document.getElementById('wish');
@@ -787,6 +930,15 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
       setTimeout(function(){ f.remove(); }, 1000);
     }
 
+    var stickerLabels = ['VIP ♥','CUTIE','QUEEN 👑','STUNNING ✨','100% CUTE','💖','✨','👑','★ PREMIUM ★'];
+    var stickerBgs = [
+      'linear-gradient(135deg,#ff4d9d,#ffd166)',
+      'linear-gradient(135deg,#39ff88,#00f0ff)',
+      'linear-gradient(135deg,#ffe08a,#ff7a59)',
+      'linear-gradient(135deg,#ffffff,#ffd3e6)'
+    ];
+    var stickerInks = ['#2a0013','#002614','#2e1400','#3a0022'];
+
     function burst(){
       if (reduce) return;
 
@@ -795,36 +947,49 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
       var cx = r.left - sr.left + r.width / 2;
       var cy = r.top - sr.top + r.height / 2;
 
+      // 1) Sparkles
       var chars = ['✦','♥','✧','✨','·','⋆'];
-      var total = 64;
-
-      for (var i = 0; i < total; i++){
+      for (var i = 0; i < 50; i++){
         var s = document.createElement('span');
         s.className = 'spark';
         s.textContent = chars[Math.floor(Math.random() * chars.length)];
-
         var angle = Math.random() * Math.PI * 2;
-        var dist = 70 + Math.random() * 320;
-        var dx = Math.cos(angle) * dist;
-        var dy = Math.sin(angle) * dist;
+        var dist = 60 + Math.random() * 300;
         var color = Math.random() > 0.5 ? '#39ff88' : '#ff4d9d';
-        var size = 11 + Math.random() * 17;
-
         s.style.left = cx + 'px';
         s.style.top = cy + 'px';
         s.style.color = color;
-        s.style.fontSize = size + 'px';
+        s.style.fontSize = (11 + Math.random() * 16) + 'px';
         s.style.textShadow = '0 0 14px ' + color;
-        s.style.setProperty('--dx', dx.toFixed(1) + 'px');
-        s.style.setProperty('--dy', dy.toFixed(1) + 'px');
-        s.style.setProperty('--rot', (Math.random() * 720 - 360).toFixed(0) + 'deg');
-        s.style.setProperty('--sc', (0.6 + Math.random() * 0.7).toFixed(2));
-        s.style.animationDelay = (i * 12) + 'ms';
-
+        s.style.setProperty('--dx', (Math.cos(angle)*dist).toFixed(1) + 'px');
+        s.style.setProperty('--dy', (Math.sin(angle)*dist).toFixed(1) + 'px');
+        s.style.setProperty('--rot', (Math.random()*720-360).toFixed(0) + 'deg');
+        s.style.setProperty('--sc', (0.6 + Math.random()*0.7).toFixed(2));
+        s.style.animationDelay = (i * 10) + 'ms';
         scene.appendChild(s);
-        (function(node){
-          setTimeout(function(){ node.remove(); }, 2400);
-        })(s);
+        (function(node){ setTimeout(function(){ node.remove(); }, 2400); })(s);
+      }
+
+      // 2) Premium mini stickers burst
+      for (var k = 0; k < 14; k++){
+        var st = document.createElement('span');
+        st.className = 'p-sticker';
+        var idx = Math.floor(Math.random() * stickerLabels.length);
+        var bgIdx = Math.floor(Math.random() * stickerBgs.length);
+        st.textContent = stickerLabels[idx];
+        st.style.background = stickerBgs[bgIdx];
+        st.style.color = stickerInks[bgIdx];
+        var ang2 = Math.random() * Math.PI * 2;
+        var d2 = 90 + Math.random() * 280;
+        st.style.left = cx + 'px';
+        st.style.top = cy + 'px';
+        st.style.setProperty('--dx', (Math.cos(ang2)*d2).toFixed(1) + 'px');
+        st.style.setProperty('--dy', (Math.sin(ang2)*d2).toFixed(1) + 'px');
+        st.style.setProperty('--rot', (Math.random()*540-270).toFixed(0) + 'deg');
+        st.style.setProperty('--sc', (0.85 + Math.random()*0.6).toFixed(2));
+        st.style.animationDelay = (k * 18) + 'ms';
+        scene.appendChild(st);
+        (function(node){ setTimeout(function(){ node.remove(); }, 2600); })(st);
       }
     }
 
