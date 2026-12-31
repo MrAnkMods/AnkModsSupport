@@ -154,7 +154,6 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
   padding:6px 12px;
   animation-delay:1.6s;
 }
-
 .sticker svg{width:14px;height:14px;margin-right:4px;flex:0 0 auto;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
 
 @media(max-width:480px){
@@ -196,13 +195,13 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
   from{opacity:0;transform:translateY(16px)}
   to{opacity:1;transform:none}
 }
-  .terminal{
+
+.terminal{
   max-width:590px;margin:0 auto 23px;text-align:left;
   border:1px solid rgba(57,255,136,.5);
   background:rgba(0,10,5,.74);
   border-radius:8px;overflow:hidden;
-  backdrop-filter:blur(9px);
-  -webkit-backdrop-filter:blur(9px);
+  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
   animation:reveal .85s cubic-bezier(.2,.8,.2,1) both,
             termGlow 3.6s ease-in-out infinite alternate;
   animation-delay:var(--d,0s), var(--d,0s);
@@ -325,7 +324,6 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
   box-shadow:0 0 24px rgba(57,255,136,.38),inset 0 0 16px rgba(57,255,136,.12);
 }
 
-/* ---------- VIDEO TRIGGER BUTTON ---------- */
 .video-btn{
   position:relative;overflow:hidden;
   margin-top:14px;
@@ -354,7 +352,107 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
   transform:scale(1.04);
 }
 .video-btn:active{transform:scale(.96)}
-  /* ============ ENHANCED HOLO PREMIUM PLAYER ============ */
+  /* ============ HACKER EARTH INTRO OVERLAY ============ */
+.hack-intro{
+  position:fixed;inset:0;z-index:85;
+  display:none;
+  background:radial-gradient(circle at 50% 42%,#04180c 0,#000 75%);
+  overflow:hidden;
+  align-items:center;justify-content:center;
+  flex-direction:column;
+}
+.hack-intro.active{
+  display:flex;
+  animation:videoFade .25s ease both;
+}
+#earthCanvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  z-index:2;pointer-events:none;
+}
+.hack-grid-bg{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(57,255,136,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(57,255,136,.08) 1px,transparent 1px);
+  background-size:32px 32px;
+  mask-image:radial-gradient(circle at 50% 42%,#000 30%,transparent 78%);
+  -webkit-mask-image:radial-gradient(circle at 50% 42%,#000 30%,transparent 78%);
+  animation:gridMove 4s linear infinite;
+}
+@keyframes gridMove{
+  from{background-position:0 0}
+  to{background-position:32px 32px}
+}
+.hack-scanbar{
+  position:absolute;left:0;right:0;height:3px;z-index:4;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--green),#fff,var(--green),transparent);
+  box-shadow:0 0 20px var(--green);
+  opacity:.75;
+  animation:hackScan 2.2s linear infinite alternate;
+}
+@keyframes hackScan{
+  0%{top:5%}
+  100%{top:95%}
+}
+.hack-text-layer{
+  position:relative;z-index:6;
+  width:min(92vw,620px);
+  text-align:center;
+  margin-top:auto;
+  padding-bottom:6vh;
+  pointer-events:none;
+}
+.hack-line{
+  font-size:clamp(10px,2.5vw,13px);
+  letter-spacing:2px;color:#8ef5b0;
+  text-shadow:0 0 10px rgba(57,255,136,.6);
+  margin:4px 0;
+  min-height:18px;
+}
+.hack-line .ok{color:#fff;font-weight:bold;text-shadow:0 0 12px var(--green)}
+.hack-big{
+  margin-top:8px;
+  font-size:clamp(20px,5.8vw,38px);
+  font-weight:900;letter-spacing:3px;
+  color:#fff;
+  text-shadow:
+    2px 0 var(--pink),
+    -2px 0 var(--green),
+    0 0 18px var(--green),
+    0 0 40px rgba(57,255,136,.6);
+  animation:hackGlitch .22s steps(2) infinite;
+}
+.hack-by{
+  margin-top:6px;
+  font-size:clamp(16px,4.6vw,28px);
+  font-weight:900;letter-spacing:4px;
+  color:var(--pink);
+  text-shadow:0 0 14px var(--pink),0 0 34px rgba(57,255,157,.45);
+  animation:hackByPulse 1s ease-in-out infinite alternate;
+}
+@keyframes hackGlitch{
+  0%{transform:translate(0,0)}
+  25%{transform:translate(-1.5px,1px)}
+  50%{transform:translate(1.5px,-1px)}
+  75%{transform:translate(-1px,-1px)}
+  100%{transform:translate(1px,1px)}
+}
+@keyframes hackByPulse{
+  from{filter:brightness(1)}
+  to{filter:brightness(1.45)}
+}
+.hack-skip{
+  position:absolute;top:14px;right:16px;z-index:10;
+  border:1px solid rgba(57,255,136,.6);
+  background:rgba(0,20,10,.8);
+  color:var(--green);
+  border-radius:8px;padding:6px 12px;
+  font:bold 10px Consolas,monospace;letter-spacing:1.5px;
+  cursor:pointer;
+}
+.hack-skip:hover{background:rgba(57,255,136,.2)}
+
+/* ============ ENHANCED HOLO PREMIUM PLAYER ============ */
 .video-overlay{
   position:fixed;inset:0;z-index:80;
   display:none;
@@ -453,8 +551,7 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
   background:rgba(255,77,157,.28);
   box-shadow:0 0 18px rgba(255,77,157,.65);
 }
-
-.video-frame-wrap{
+  .video-frame-wrap{
   position:relative;
   width:100%;
   aspect-ratio:9 / 16;
@@ -474,7 +571,6 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
   from{box-shadow:0 0 25px rgba(57,255,136,.28),0 0 55px rgba(255,77,157,.14)}
   to{box-shadow:0 0 48px rgba(57,255,136,.58),0 0 95px rgba(255,77,157,.38)}
 }
-.video-frame-wrap iframe,
 .video-frame-wrap video{
   position:absolute;inset:0;
   width:100%;height:100%;
@@ -572,7 +668,8 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
   box-shadow:0 0 20px rgba(57,255,136,.35);
 }
 @keyframes spinLoader{to{transform:rotate(360deg)}}
-  .hiddenWish{
+
+.hiddenWish{
   display:none;
   margin:20px auto 0;max-width:520px;
   padding:16px 18px;
@@ -581,8 +678,7 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
   background:rgba(0,12,5,.82);
   color:#e8ffef;
   font:15px/1.8 Georgia,"Times New Roman",serif;
-  backdrop-filter:blur(6px);
-  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   box-shadow:0 0 30px rgba(57,255,136,.12),inset 0 0 22px rgba(57,255,136,.04);
   position:relative;
 }
@@ -775,7 +871,7 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
 
     <div class="reveal" style="--d:2.05s">
       <button class="video-btn" id="videoBtn">
-        ▶ WATCH SURPRISE VIDEO 
+        ▶ WATCH SURPRISE VIDEO 🎬
       </button>
     </div>
 
@@ -789,6 +885,21 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
     </div>
 
   </section>
+    <!-- HACKER EARTH INTRO OVERLAY -->
+  <div class="hack-intro" id="hackIntro" role="dialog" aria-modal="true" aria-label="Hacker Earth Scan">
+    <div class="hack-grid-bg" aria-hidden="true"></div>
+    <canvas id="earthCanvas" aria-hidden="true"></canvas>
+    <div class="hack-scanbar" aria-hidden="true"></div>
+
+    <button class="hack-skip" id="hackSkip">SKIP ⏭</button>
+
+    <div class="hack-text-layer">
+      <div class="hack-line" id="hackLine1"></div>
+      <div class="hack-line" id="hackLine2"></div>
+      <div class="hack-big" id="hackBig" style="opacity:0">YOU ARE IN CONTROL NOW</div>
+      <div class="hack-by" id="hackBy" style="opacity:0">HACKED BY ANK</div>
+    </div>
+  </div>
 
   <!-- ENHANCED HOLO VIDEO OVERLAY (DIRECT MP4) -->
   <div class="video-overlay" id="videoOverlay" role="dialog" aria-modal="true" aria-label="Special Surprise Video">
@@ -813,7 +924,6 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
           <span id="loaderText">DECRYPTING VIDEO STREAM...</span>
         </div>
 
-        <!-- DIRECT MP4 PLAYER -->
         <video id="videoFrame"
                playsinline
                controls
@@ -821,7 +931,6 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
                allow="autoplay; encrypted-media; picture-in-picture; fullscreen">
         </video>
 
-        <!-- Animations ON TOP of Player -->
         <div class="player-fx" id="playerFx" aria-hidden="true">
           <div class="fx-laser"></div>
           <div class="fx-shine"></div>
@@ -840,6 +949,7 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
   </div>
 
 </main>
+
 <script>
 (function(){
   "use strict";
@@ -992,299 +1102,461 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
       requestAnimationFrame(loop);
     })();
   })();
-
   /* ---------- TERMINAL TYPEWRITER ---------- */
-  (function(){
-    var container = document.getElementById('termLines');
-    if (!container) return;
+(function(){
+  var container = document.getElementById('termLines');
+  if (!container) return;
 
-    var LINES = [
-      { p:'root@new-year:~$', text:"decrypting the most beautiful smile in the universe...", tail:'' },
-      { p:'>', text:"searching for someone who outshines every star ........ ", tail:'FOUND' },
-      { p:'>', text:"locking this moment into memory forever ........ ", tail:'SUCCESS' }
-    ];
+  var LINES = [
+    { p:'root@new-year:~$', text:"decrypting the most beautiful smile in the universe...", tail:'' },
+    { p:'>', text:"searching for someone who outshines every star ........ ", tail:'FOUND' },
+    { p:'>', text:"locking this moment into memory forever ........ ", tail:'SUCCESS' }
+  ];
 
-    function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
 
-    function addLine(){
+  function addLine(){
+    var div = document.createElement('div');
+    div.className = 'term-line';
+    var p = document.createElement('span');
+    p.className = 'prompt';
+    div.appendChild(p);
+    var typed = document.createElement('span');
+    div.appendChild(typed);
+    var cur = document.createElement('span');
+    cur.className = 'cursor';
+    div.appendChild(cur);
+    container.appendChild(div);
+    return { div: div, p: p, typed: typed, cur: cur };
+  }
+
+  async function run(){
+    container.innerHTML = '';
+
+    for (var i = 0; i < LINES.length; i++){
+      var line = LINES[i];
+      var refs = addLine();
+      refs.p.textContent = line.p + ' ';
+
+      for (var j = 0; j < line.text.length; j++){
+        refs.typed.textContent += line.text[j];
+        await sleep(13 + Math.random() * 16);
+      }
+
+      if (line.tail){
+        var tail = document.createElement('span');
+        tail.className = 'status';
+        tail.textContent = line.tail;
+        refs.div.insertBefore(tail, refs.cur);
+      }
+
+      await sleep(380);
+      refs.cur.remove();
+    }
+
+    var finalDiv = document.createElement('div');
+    finalDiv.className = 'term-line';
+    var fp = document.createElement('span');
+    fp.className = 'prompt';
+    fp.textContent = 'root@new-year:~$ ';
+    finalDiv.appendChild(fp);
+    var fc = document.createElement('span');
+    fc.className = 'cursor';
+    finalDiv.appendChild(fc);
+    container.appendChild(finalDiv);
+  }
+
+  if (reduce){
+    container.innerHTML = '';
+    LINES.forEach(function(line){
       var div = document.createElement('div');
       div.className = 'term-line';
       var p = document.createElement('span');
       p.className = 'prompt';
+      p.textContent = line.p + ' ';
       div.appendChild(p);
       var typed = document.createElement('span');
+      typed.textContent = line.text;
       div.appendChild(typed);
-      var cur = document.createElement('span');
-      cur.className = 'cursor';
-      div.appendChild(cur);
+      if (line.tail){
+        var tail = document.createElement('span');
+        tail.className = 'status';
+        tail.textContent = line.tail;
+        div.appendChild(tail);
+      }
       container.appendChild(div);
-      return { div: div, p: p, typed: typed, cur: cur };
-    }
-
-    async function run(){
-      container.innerHTML = '';
-
-      for (var i = 0; i < LINES.length; i++){
-        var line = LINES[i];
-        var refs = addLine();
-        refs.p.textContent = line.p + ' ';
-
-        for (var j = 0; j < line.text.length; j++){
-          refs.typed.textContent += line.text[j];
-          await sleep(13 + Math.random() * 16);
-        }
-
-        if (line.tail){
-          var tail = document.createElement('span');
-          tail.className = 'status';
-          tail.textContent = line.tail;
-          refs.div.insertBefore(tail, refs.cur);
-        }
-
-        await sleep(380);
-        refs.cur.remove();
-      }
-
-      var finalDiv = document.createElement('div');
-      finalDiv.className = 'term-line';
-      var fp = document.createElement('span');
-      fp.className = 'prompt';
-      fp.textContent = 'root@new-year:~$ ';
-      finalDiv.appendChild(fp);
-      var fc = document.createElement('span');
-      fc.className = 'cursor';
-      finalDiv.appendChild(fc);
-      container.appendChild(finalDiv);
-    }
-
-    if (reduce){
-      container.innerHTML = '';
-      LINES.forEach(function(line){
-        var div = document.createElement('div');
-        div.className = 'term-line';
-        var p = document.createElement('span');
-        p.className = 'prompt';
-        p.textContent = line.p + ' ';
-        div.appendChild(p);
-        var typed = document.createElement('span');
-        typed.textContent = line.text;
-        div.appendChild(typed);
-        if (line.tail){
-          var tail = document.createElement('span');
-          tail.className = 'status';
-          tail.textContent = line.tail;
-          div.appendChild(tail);
-        }
-        container.appendChild(div);
-      });
-    } else {
-      setTimeout(run, 550);
-    }
-  })();
-    /* ---------- HEADLINE SCRAMBLE REVEAL ---------- */
-  (function(){
-    if (reduce) return;
-    var em = document.querySelector('.glitch em');
-    if (!em) return;
-
-    var target = em.textContent;
-    var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&*';
-    var frame = 0;
-    var totalFrames = 34;
-
-    setTimeout(function(){
-      var iv = setInterval(function(){
-        frame++;
-        var out = '';
-        for (var i = 0; i < target.length; i++){
-          if (target[i] === ' '){ out += ' '; continue; }
-          if (frame > totalFrames * (i / target.length)){
-            out += target[i];
-          } else {
-            out += chars[Math.floor(Math.random() * chars.length)];
-          }
-        }
-        em.textContent = out;
-        if (frame >= totalFrames){
-          em.textContent = target;
-          clearInterval(iv);
-        }
-      }, 40);
-    }, 1300);
-  })();
-
-  /* ---------- AMBIENT FLOATING HEARTS ---------- */
-  (function(){
-    if (reduce) return;
-    var scene = document.getElementById('scene');
-    if (!scene) return;
-
-    var glyphs = ['♥','✦','✧','♥','·'];
-    var colors = ['#ff4d9d','#39ff88','#ff8fc0'];
-
-    function spawn(){
-      var s = document.createElement('span');
-      s.className = 'ambient-heart';
-      s.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
-      s.style.left = (Math.random() * 100) + '%';
-      s.style.fontSize = (12 + Math.random() * 14) + 'px';
-      s.style.color = colors[Math.floor(Math.random() * colors.length)];
-      s.style.textShadow = '0 0 10px ' + s.style.color;
-      var dur = 14 + Math.random() * 12;
-      s.style.animationDuration = dur + 's';
-      s.style.opacity = 0;
-
-      scene.appendChild(s);
-      setTimeout(function(){ s.remove(); }, dur * 1000 + 500);
-    }
-
-    for (var i = 0; i < 4; i++) setTimeout(spawn, i * 900);
-    setInterval(spawn, 2200);
-  })();
-
-  /* ---------- MOUSE SPARKLE TRAIL ---------- */
-  (function(){
-    if (reduce) return;
-    var glyphs = ['✦','♥','✧','·','⋆'];
-    var colors = ['#39ff88','#ff4d9d','#c8ffdd'];
-    var lastX = 0, lastY = 0, lastT = 0;
-
-    function spawn(x, y){
-      var s = document.createElement('span');
-      s.className = 'trail-dot';
-      s.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
-      s.style.left = x + 'px';
-      s.style.top = y + 'px';
-      s.style.color = colors[Math.floor(Math.random() * colors.length)];
-      s.style.fontSize = (9 + Math.random() * 7) + 'px';
-      s.style.textShadow = '0 0 8px ' + s.style.color;
-      document.body.appendChild(s);
-      setTimeout(function(){ s.remove(); }, 900);
-    }
-
-    function handler(x, y){
-      var now = performance.now();
-      var dx = x - lastX, dy = y - lastY;
-      var dist = Math.sqrt(dx*dx + dy*dy);
-      if (dist < 12 && now - lastT < 40) return;
-      lastX = x; lastY = y; lastT = now;
-      spawn(x, y);
-    }
-
-    window.addEventListener('mousemove', function(e){
-      handler(e.clientX, e.clientY);
-    }, {passive:true});
-
-    window.addEventListener('touchmove', function(e){
-      var p = e.touches && e.touches[0];
-      if (p) handler(p.clientX, p.clientY);
-    }, {passive:true});
-  })();
-
-  /* ---------- WISH + PREMIUM STICKER BURST ---------- */
-  (function(){
-    var btn = document.getElementById('unlock');
-    var wish = document.getElementById('wish');
-    var scene = document.getElementById('scene');
-    if (!btn || !wish || !scene) return;
-
-    function ripple(x, y){
-      var r = document.createElement('span');
-      r.className = 'ripple';
-      var rect = btn.getBoundingClientRect();
-      var size = Math.max(rect.width, rect.height) * 2;
-      r.style.width = r.style.height = size + 'px';
-      r.style.left = (x - rect.left) + 'px';
-      r.style.top  = (y - rect.top) + 'px';
-      btn.appendChild(r);
-      setTimeout(function(){ r.remove(); }, 700);
-    }
-
-    function flash(x, y){
-      var f = document.createElement('div');
-      f.className = 'flash';
-      f.style.setProperty('--fx', x + 'px');
-      f.style.setProperty('--fy', y + 'px');
-      document.body.appendChild(f);
-      setTimeout(function(){ f.remove(); }, 1000);
-    }
-
-    var stickerLabels = ['VIP ♥','CUTIE','QUEEN 👑','STUNNING ✨','100% CUTE','💖','✨','👑','★ PREMIUM ★'];
-    var stickerBgs = [
-      'linear-gradient(135deg,#ff4d9d,#ffd166)',
-      'linear-gradient(135deg,#39ff88,#00f0ff)',
-      'linear-gradient(135deg,#ffe08a,#ff7a59)',
-      'linear-gradient(135deg,#ffffff,#ffd3e6)'
-    ];
-    var stickerInks = ['#2a0013','#002614','#2e1400','#3a0022'];
-
-    function burst(){
-      if (reduce) return;
-
-      var r = btn.getBoundingClientRect();
-      var sr = scene.getBoundingClientRect();
-      var cx = r.left - sr.left + r.width / 2;
-      var cy = r.top - sr.top + r.height / 2;
-
-      var chars = ['✦','♥','✧','✨','·','⋆'];
-      for (var i = 0; i < 50; i++){
-        var s = document.createElement('span');
-        s.className = 'spark';
-        s.textContent = chars[Math.floor(Math.random() * chars.length)];
-        var angle = Math.random() * Math.PI * 2;
-        var dist = 60 + Math.random() * 300;
-        var color = Math.random() > 0.5 ? '#39ff88' : '#ff4d9d';
-        s.style.left = cx + 'px';
-        s.style.top = cy + 'px';
-        s.style.color = color;
-        s.style.fontSize = (11 + Math.random() * 16) + 'px';
-        s.style.textShadow = '0 0 14px ' + color;
-        s.style.setProperty('--dx', (Math.cos(angle)*dist).toFixed(1) + 'px');
-        s.style.setProperty('--dy', (Math.sin(angle)*dist).toFixed(1) + 'px');
-        s.style.setProperty('--rot', (Math.random()*720-360).toFixed(0) + 'deg');
-        s.style.setProperty('--sc', (0.6 + Math.random()*0.7).toFixed(2));
-        s.style.animationDelay = (i * 10) + 'ms';
-        scene.appendChild(s);
-        (function(node){ setTimeout(function(){ node.remove(); }, 2400); })(s);
-      }
-
-      for (var k = 0; k < 14; k++){
-        var st = document.createElement('span');
-        st.className = 'p-sticker';
-        var idx = Math.floor(Math.random() * stickerLabels.length);
-        var bgIdx = Math.floor(Math.random() * stickerBgs.length);
-        st.textContent = stickerLabels[idx];
-        st.style.background = stickerBgs[bgIdx];
-        st.style.color = stickerInks[bgIdx];
-        var ang2 = Math.random() * Math.PI * 2;
-        var d2 = 90 + Math.random() * 280;
-        st.style.left = cx + 'px';
-        st.style.top = cy + 'px';
-        st.style.setProperty('--dx', (Math.cos(ang2)*d2).toFixed(1) + 'px');
-        st.style.setProperty('--dy', (Math.sin(ang2)*d2).toFixed(1) + 'px');
-        st.style.setProperty('--rot', (Math.random()*540-270).toFixed(0) + 'deg');
-        st.style.setProperty('--sc', (0.85 + Math.random()*0.6).toFixed(2));
-        st.style.animationDelay = (k * 18) + 'ms';
-        scene.appendChild(st);
-        (function(node){ setTimeout(function(){ node.remove(); }, 2600); })(st);
-      }
-    }
-
-    btn.addEventListener('click', function(e){
-      var x = e.clientX || (btn.getBoundingClientRect().left + btn.offsetWidth/2);
-      var y = e.clientY || (btn.getBoundingClientRect().top + btn.offsetHeight/2);
-
-      ripple(x, y);
-      flash(x, y);
-      burst();
-
-      wish.classList.add('show');
-      this.textContent = 'SURPRISE UNLOCKED ✓';
-      this.disabled = true;
     });
-  })();
+  } else {
+    setTimeout(run, 550);
+  }
+})();
 
-  /* ---------- ENHANCED HOLO DIRECT-MP4 VIDEO PLAYER ---------- */
+/* ---------- HEADLINE SCRAMBLE REVEAL ---------- */
+(function(){
+  if (reduce) return;
+  var em = document.querySelector('.glitch em');
+  if (!em) return;
+
+  var target = em.textContent;
+  var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&*';
+  var frame = 0;
+  var totalFrames = 34;
+
+  setTimeout(function(){
+    var iv = setInterval(function(){
+      frame++;
+      var out = '';
+      for (var i = 0; i < target.length; i++){
+        if (target[i] === ' '){ out += ' '; continue; }
+        if (frame > totalFrames * (i / target.length)){
+          out += target[i];
+        } else {
+          out += chars[Math.floor(Math.random() * chars.length)];
+        }
+      }
+      em.textContent = out;
+      if (frame >= totalFrames){
+        em.textContent = target;
+        clearInterval(iv);
+      }
+    }, 40);
+  }, 1300);
+})();
+
+/* ---------- AMBIENT FLOATING HEARTS ---------- */
+(function(){
+  if (reduce) return;
+  var scene = document.getElementById('scene');
+  if (!scene) return;
+
+  var glyphs = ['♥','✦','✧','♥','·'];
+  var colors = ['#ff4d9d','#39ff88','#ff8fc0'];
+
+  function spawn(){
+    var s = document.createElement('span');
+    s.className = 'ambient-heart';
+    s.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+    s.style.left = (Math.random() * 100) + '%';
+    s.style.fontSize = (12 + Math.random() * 14) + 'px';
+    s.style.color = colors[Math.floor(Math.random() * colors.length)];
+    s.style.textShadow = '0 0 10px ' + s.style.color;
+    var dur = 14 + Math.random() * 12;
+    s.style.animationDuration = dur + 's';
+    s.style.opacity = 0;
+
+    scene.appendChild(s);
+    setTimeout(function(){ s.remove(); }, dur * 1000 + 500);
+  }
+
+  for (var i = 0; i < 4; i++) setTimeout(spawn, i * 900);
+  setInterval(spawn, 2200);
+})();
+
+/* ---------- MOUSE SPARKLE TRAIL ---------- */
+(function(){
+  if (reduce) return;
+  var glyphs = ['✦','♥','✧','·','⋆'];
+  var colors = ['#39ff88','#ff4d9d','#c8ffdd'];
+  var lastX = 0, lastY = 0, lastT = 0;
+
+  function spawn(x, y){
+    var s = document.createElement('span');
+    s.className = 'trail-dot';
+    s.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+    s.style.left = x + 'px';
+    s.style.top = y + 'px';
+    s.style.color = colors[Math.floor(Math.random() * colors.length)];
+    s.style.fontSize = (9 + Math.random() * 7) + 'px';
+    s.style.textShadow = '0 0 8px ' + s.style.color;
+    document.body.appendChild(s);
+    setTimeout(function(){ s.remove(); }, 900);
+  }
+
+  function handler(x, y){
+    var now = performance.now();
+    var dx = x - lastX, dy = y - lastY;
+    var dist = Math.sqrt(dx*dx + dy*dy);
+    if (dist < 12 && now - lastT < 40) return;
+    lastX = x; lastY = y; lastT = now;
+    spawn(x, y);
+  }
+
+  window.addEventListener('mousemove', function(e){
+    handler(e.clientX, e.clientY);
+  }, {passive:true});
+
+  window.addEventListener('touchmove', function(e){
+    var p = e.touches && e.touches[0];
+    if (p) handler(p.clientX, p.clientY);
+  }, {passive:true});
+})();
+  /* ---------- WISH + PREMIUM STICKER BURST ---------- */
+(function(){
+  var btn = document.getElementById('unlock');
+  var wish = document.getElementById('wish');
+  var scene = document.getElementById('scene');
+  if (!btn || !wish || !scene) return;
+
+  function ripple(x, y){
+    var r = document.createElement('span');
+    r.className = 'ripple';
+    var rect = btn.getBoundingClientRect();
+    var size = Math.max(rect.width, rect.height) * 2;
+    r.style.width = r.style.height = size + 'px';
+    r.style.left = (x - rect.left) + 'px';
+    r.style.top  = (y - rect.top) + 'px';
+    btn.appendChild(r);
+    setTimeout(function(){ r.remove(); }, 700);
+  }
+
+  function flash(x, y){
+    var f = document.createElement('div');
+    f.className = 'flash';
+    f.style.setProperty('--fx', x + 'px');
+    f.style.setProperty('--fy', y + 'px');
+    document.body.appendChild(f);
+    setTimeout(function(){ f.remove(); }, 1000);
+  }
+
+  var stickerLabels = ['VIP ♥','CUTIE','QUEEN 👑','STUNNING ✨','100% CUTE','💖','✨','👑','★ PREMIUM ★'];
+  var stickerBgs = [
+    'linear-gradient(135deg,#ff4d9d,#ffd166)',
+    'linear-gradient(135deg,#39ff88,#00f0ff)',
+    'linear-gradient(135deg,#ffe08a,#ff7a59)',
+    'linear-gradient(135deg,#ffffff,#ffd3e6)'
+  ];
+  var stickerInks = ['#2a0013','#002614','#2e1400','#3a0022'];
+
+  function burst(){
+    if (reduce) return;
+
+    var r = btn.getBoundingClientRect();
+    var sr = scene.getBoundingClientRect();
+    var cx = r.left - sr.left + r.width / 2;
+    var cy = r.top - sr.top + r.height / 2;
+
+    var chars = ['✦','♥','✧','✨','·','⋆'];
+    for (var i = 0; i < 50; i++){
+      var s = document.createElement('span');
+      s.className = 'spark';
+      s.textContent = chars[Math.floor(Math.random() * chars.length)];
+      var angle = Math.random() * Math.PI * 2;
+      var dist = 60 + Math.random() * 300;
+      var color = Math.random() > 0.5 ? '#39ff88' : '#ff4d9d';
+      s.style.left = cx + 'px';
+      s.style.top = cy + 'px';
+      s.style.color = color;
+      s.style.fontSize = (11 + Math.random() * 16) + 'px';
+      s.style.textShadow = '0 0 14px ' + color;
+      s.style.setProperty('--dx', (Math.cos(angle)*dist).toFixed(1) + 'px');
+      s.style.setProperty('--dy', (Math.sin(angle)*dist).toFixed(1) + 'px');
+      s.style.setProperty('--rot', (Math.random()*720-360).toFixed(0) + 'deg');
+      s.style.setProperty('--sc', (0.6 + Math.random()*0.7).toFixed(2));
+      s.style.animationDelay = (i * 10) + 'ms';
+      scene.appendChild(s);
+      (function(node){ setTimeout(function(){ node.remove(); }, 2400); })(s);
+    }
+
+    for (var k = 0; k < 14; k++){
+      var st = document.createElement('span');
+      st.className = 'p-sticker';
+      var idx = Math.floor(Math.random() * stickerLabels.length);
+      var bgIdx = Math.floor(Math.random() * stickerBgs.length);
+      st.textContent = stickerLabels[idx];
+      st.style.background = stickerBgs[bgIdx];
+      st.style.color = stickerInks[bgIdx];
+      var ang2 = Math.random() * Math.PI * 2;
+      var d2 = 90 + Math.random() * 280;
+      st.style.left = cx + 'px';
+      st.style.top = cy + 'px';
+      st.style.setProperty('--dx', (Math.cos(ang2)*d2).toFixed(1) + 'px');
+      st.style.setProperty('--dy', (Math.sin(ang2)*d2).toFixed(1) + 'px');
+      st.style.setProperty('--rot', (Math.random()*540-270).toFixed(0) + 'deg');
+      st.style.setProperty('--sc', (0.85 + Math.random()*0.6).toFixed(2));
+      st.style.animationDelay = (k * 18) + 'ms';
+      scene.appendChild(st);
+      (function(node){ setTimeout(function(){ node.remove(); }, 2600); })(st);
+    }
+  }
+
+  btn.addEventListener('click', function(e){
+    var x = e.clientX || (btn.getBoundingClientRect().left + btn.offsetWidth/2);
+    var y = e.clientY || (btn.getBoundingClientRect().top + btn.offsetHeight/2);
+
+    ripple(x, y);
+    flash(x, y);
+    burst();
+
+    wish.classList.add('show');
+    this.textContent = 'SURPRISE UNLOCKED ✓';
+    this.disabled = true;
+  });
+})();
+
+/* ---------- HACKER EARTH 3D ASCII INTRO (EXPOSED FOR PART 7) ---------- */
+(function(){
+  var hackIntro = document.getElementById('hackIntro');
+  var earthCanvas = document.getElementById('earthCanvas');
+  var hackSkip = document.getElementById('hackSkip');
+  var hackLine1 = document.getElementById('hackLine1');
+  var hackLine2 = document.getElementById('hackLine2');
+  var hackBig = document.getElementById('hackBig');
+  var hackBy = document.getElementById('hackBy');
+
+  if (!hackIntro || !earthCanvas) return;
+
+  var introTimers = [];
+  var earthRaf = null;
+
+  function clearIntroTimers(){
+    for (var i = 0; i < introTimers.length; i++) clearTimeout(introTimers[i]);
+    introTimers = [];
+  }
+
+  function runEarthIntro(onDone){
+    hackIntro.classList.add('active');
+    hackLine1.innerHTML = '';
+    hackLine2.innerHTML = '';
+    hackBig.style.opacity = '0';
+    hackBy.style.opacity = '0';
+
+    var ctx = earthCanvas.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = window.innerWidth;
+    var H = window.innerHeight;
+    earthCanvas.width = Math.round(W * dpr);
+    earthCanvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var points = [];
+    var latStep = 7;
+    var lonStep = 8;
+    for (var lat = -82; lat <= 82; lat += latStep){
+      var phi = (lat * Math.PI) / 180;
+      for (var lon = -180; lon < 180; lon += lonStep){
+        var lam = (lon * Math.PI) / 180;
+        var land =
+          Math.sin(lam * 1.8) * Math.cos(phi * 1.6) +
+          Math.sin(lam * 3.1 + phi * 2.3) * 0.65 +
+          Math.cos(lam * 0.9 - phi * 1.9) * 0.45;
+        var isLand = land > 0.12;
+        var r = Math.cos(phi) * Math.cos(lam);
+        var y = Math.sin(phi);
+        var z = Math.cos(phi) * Math.sin(lam);
+        points.push({ x: r, y: y, z: z, land: isLand });
+      }
+    }
+
+    var start = performance.now();
+    var duration = 3600;
+    var skipFlag = false;
+
+    function finish(){
+      if (skipFlag) return;
+      skipFlag = true;
+      clearIntroTimers();
+      if (earthRaf) cancelAnimationFrame(earthRaf);
+      hackIntro.classList.remove('active');
+      if (onDone) onDone();
+    }
+
+    if (hackSkip) hackSkip.onclick = finish;
+
+    introTimers = [
+      setTimeout(function(){
+        hackLine1.innerHTML = '> ACCESSING GLOBAL SATELLITE ........ <span class="ok">ONLINE</span>';
+      }, 500),
+      setTimeout(function(){
+        hackLine2.innerHTML = '> BYPASSING SECURITY FIREWALL ........ <span class="ok">BYPASSED</span>';
+      }, 1200),
+      setTimeout(function(){
+        hackBig.style.transition = 'opacity .2s';
+        hackBig.style.opacity = '1';
+      }, 1850),
+      setTimeout(function(){
+        hackBy.style.transition = 'opacity .2s';
+        hackBy.style.opacity = '1';
+      }, 2350),
+      setTimeout(finish, duration)
+    ];
+
+    function draw(now){
+      var elapsed = now - start;
+      var p = Math.min(1, elapsed / duration);
+      var ease = 1 - Math.pow(1 - p, 2.4);
+      var scale = 1.65 - (1.65 - 0.62) * ease;
+      var cx = W / 2;
+      var cy = H * (0.42 - 0.04 * ease);
+      var radius = Math.min(W, H) * 0.36 * scale;
+
+      ctx.clearRect(0, 0, W, H);
+
+      var glow = ctx.createRadialGradient(cx, cy, radius * 0.15, cx, cy, radius * 1.45);
+      glow.addColorStop(0, 'rgba(57,255,136,0.22)');
+      glow.addColorStop(0.55, 'rgba(57,255,136,0.07)');
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * 1.45, 0, Math.PI * 2);
+      ctx.fill();
+
+      var rotY = elapsed * 0.00115;
+      var tiltX = -0.32;
+      var cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      var cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
+
+      ctx.font = 'bold ' + Math.max(9, Math.round(Math.min(W, H) * 0.017)) + 'px Consolas, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      for (var i = 0; i < points.length; i++){
+        var pt = points[i];
+        var x1 = pt.x * cosY - pt.z * sinY;
+        var z1 = pt.x * sinY + pt.z * cosY;
+        var y2 = pt.y * cosX - z1 * sinX;
+        var z2 = pt.y * sinX + z1 * cosX;
+
+        if (z2 < -0.15) continue;
+
+        var sx = cx + x1 * radius;
+        var sy = cy + y2 * radius;
+        var depth = (z2 + 1) / 2;
+        var alpha = pt.land ? (0.35 + depth * 0.65) : (0.12 + depth * 0.22);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = pt.land ? (depth > 0.78 ? '#ffffff' : '#39ff88') : '#1f8c50';
+
+        var ch = pt.land ? (depth > 0.85 ? '@' : (depth > 0.55 ? '#' : '+')) : (depth > 0.5 ? ':' : '.');
+        ctx.fillText(ch, sx, sy);
+      }
+
+      ctx.globalAlpha = 0.55;
+      ctx.strokeStyle = 'rgba(57,255,136,0.55)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, radius * 1.18, radius * 0.32, elapsed * 0.0007, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255,77,157,0.45)';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, radius * 1.32, radius * 0.22, -elapsed * 0.0005, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.globalAlpha = 0.6;
+      ctx.strokeStyle = 'rgba(57,255,136,0.65)';
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius * 1.06, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      if (p < 1) earthRaf = requestAnimationFrame(draw);
+    }
+
+    earthRaf = requestAnimationFrame(draw);
+  }
+
+  window.AnkHackIntro = { run: runEarthIntro };
+})();
+    /* ---------- HOLO MP4 VIDEO PLAYER (AFTER EARTH INTRO) ---------- */
   (function(){
     var videoBtn = document.getElementById('videoBtn');
     var videoOverlay = document.getElementById('videoOverlay');
@@ -1300,11 +1572,29 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
 
     if (!videoBtn || !videoOverlay || !videoFrame) return;
 
-    // DIRECT MP4 LINK
     var VIDEO_URL = 'https://ia601505.us.archive.org/2/items/videoplayback_20261231_2023/videoplayback.mp4';
-
     var loaderTimeout = null;
     var floatTimer = null;
+
+    function playOpenChime(){
+      try{
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        var ac = new AC();
+        var now = ac.currentTime;
+        [440, 660, 880].forEach(function(freq, i){
+          var o = ac.createOscillator(), g = ac.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(freq, now + i * 0.06);
+          g.gain.setValueAtTime(0.0001, now + i * 0.06);
+          g.gain.exponentialRampToValueAtTime(0.06, now + i * 0.06 + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.06 + 0.35);
+          o.connect(g); g.connect(ac.destination);
+          o.start(now + i * 0.06);
+          o.stop(now + i * 0.06 + 0.4);
+        });
+      }catch(e){}
+    }
 
     function spawnVideoFloats(){
       if (!playerFx || reduce) return;
@@ -1353,27 +1643,7 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
       }
     }
 
-    function playOpenChime(){
-      try{
-        var AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        var ac = new AC();
-        var now = ac.currentTime;
-        [440, 660, 880].forEach(function(freq, i){
-          var o = ac.createOscillator(), g = ac.createGain();
-          o.type = 'sine';
-          o.frequency.setValueAtTime(freq, now + i * 0.06);
-          g.gain.setValueAtTime(0.0001, now + i * 0.06);
-          g.gain.exponentialRampToValueAtTime(0.06, now + i * 0.06 + 0.03);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.06 + 0.35);
-          o.connect(g); g.connect(ac.destination);
-          o.start(now + i * 0.06);
-          o.stop(now + i * 0.06 + 0.4);
-        });
-      }catch(e){}
-    }
-
-    function openVideo(){
+    function openVideoPlayer(){
       videoOverlay.classList.add('active');
 
       if (videoStage) videoStage.classList.remove('rotate-mode');
@@ -1429,7 +1699,17 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
       }
     }
 
-    videoBtn.addEventListener('click', openVideo);
+    videoBtn.addEventListener('click', function(){
+      playOpenChime();
+      if (window.AnkHackIntro && window.AnkHackIntro.run){
+        window.AnkHackIntro.run(function(){
+          openVideoPlayer();
+        });
+      } else {
+        openVideoPlayer();
+      }
+    });
+
     if (closeVideo) closeVideo.addEventListener('click', closeVideoFn);
 
     if (rotateVideo && videoStage){
@@ -1479,3 +1759,4 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
 </script>
 </body>
 </html>
+  
