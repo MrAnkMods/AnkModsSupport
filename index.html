@@ -325,7 +325,7 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
   box-shadow:0 0 24px rgba(57,255,136,.38),inset 0 0 16px rgba(57,255,136,.12);
 }
 
-/* ---------- VIDEO BUTTON ---------- */
+/* ---------- VIDEO TRIGGER BUTTON ---------- */
 .video-btn{
   position:relative;overflow:hidden;
   margin-top:14px;
@@ -355,61 +355,220 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
 }
 .video-btn:active{transform:scale(.96)}
 
-/* ---------- VIDEO OVERLAY ---------- */
+/* ============ ENHANCED HOLO PREMIUM PLAYER ============ */
 .video-overlay{
   position:fixed;inset:0;z-index:80;
   display:none;
   align-items:center;justify-content:center;
-  background:rgba(0,0,0,.94);
-  backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px);
+  background:radial-gradient(circle at 50% 50%, rgba(8,30,18,.94), rgba(0,0,0,.98));
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   padding:16px;
+  overflow:hidden;
 }
 .video-overlay.active{
   display:flex;
-  animation:videoFade .25s ease both;
+  animation:videoFade .28s ease both;
 }
 @keyframes videoFade{from{opacity:0}to{opacity:1}}
 
+.holo-bg{
+  position:absolute;inset:-20%;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(57,255,136,.18), transparent 45%),
+    radial-gradient(circle at 70% 65%, rgba(255,77,157,.18), transparent 45%),
+    radial-gradient(circle at 50% 85%, rgba(0,240,255,.12), transparent 45%);
+  filter:blur(40px);
+  animation:holoDrift 12s ease-in-out infinite alternate;
+  pointer-events:none;z-index:1;
+}
+@keyframes holoDrift{
+  from{transform:scale(1) rotate(0deg)}
+  to{transform:scale(1.12) rotate(6deg)}
+}
+
+.video-stage{
+  position:relative;z-index:5;
+  display:flex;flex-direction:column;align-items:center;
+  width:min(92vw, calc(70dvh * 9 / 16));
+  max-width:460px;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), width .35s;
+}
+.video-stage.rotate-mode{
+  position:fixed;top:50%;left:50%;
+  width:min(90dvh, calc(86vw * 9 / 16));
+  max-width:none;
+  transform:translate(-50%,-50%) rotate(90deg);
+}
+
+.player-topbar{
+  width:100%;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px 10px;
+  margin-bottom:8px;
+  border:1px solid rgba(57,255,136,.45);
+  border-radius:10px;
+  background:rgba(0,14,7,.86);
+  backdrop-filter:blur(8px);
+  box-shadow:0 0 20px rgba(57,255,136,.16);
+  font-size:9px;letter-spacing:1.4px;color:#9dffc0;
+}
+.player-status{
+  display:flex;align-items:center;gap:6px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.rec-dot{
+  width:7px;height:7px;border-radius:50%;background:#ff4d9d;
+  box-shadow:0 0 10px #ff4d9d;
+  animation:recBlink 1.1s steps(1) infinite;
+  flex:0 0 auto;
+}
+@keyframes recBlink{50%{opacity:.25}}
+
+.player-actions{
+  display:flex;align-items:center;gap:5px;flex:0 0 auto;
+}
+.p-btn{
+  border:1px solid rgba(57,255,136,.55);
+  background:rgba(0,30,14,.85);
+  color:var(--green);
+  border-radius:7px;
+  padding:5px 8px;
+  font:bold 10px Consolas,monospace;
+  cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:4px;
+  transition:all .2s;
+  box-shadow:0 0 10px rgba(57,255,136,.15);
+}
+.p-btn:hover{
+  background:rgba(57,255,136,.22);
+  box-shadow:0 0 18px rgba(57,255,136,.55);
+  transform:translateY(-1px);
+}
+.p-btn.close-p{
+  border-color:var(--pink);
+  color:#ff8fc0;
+  background:rgba(35,0,18,.85);
+}
+.p-btn.close-p:hover{
+  background:rgba(255,77,157,.28);
+  box-shadow:0 0 18px rgba(255,77,157,.65);
+}
+
 .video-frame-wrap{
   position:relative;
-  width:min(960px,100%);
-  aspect-ratio:16/9;
-  border-radius:12px;
+  width:100%;
+  aspect-ratio:9 / 16;
+  max-height:70dvh;
+  border-radius:16px;
   overflow:hidden;
-  border:1.5px solid rgba(57,255,136,.55);
-  box-shadow:0 0 40px rgba(57,255,136,.22),0 0 80px rgba(255,77,157,.16);
+  border:2px solid rgba(57,255,136,.65);
   background:#000;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.1),
+    0 0 35px rgba(57,255,136,.35),
+    0 0 75px rgba(255,77,157,.22),
+    inset 0 0 25px rgba(0,0,0,.9);
+  animation:framePulse 3.2s ease-in-out infinite alternate;
+}
+@keyframes framePulse{
+  from{box-shadow:0 0 25px rgba(57,255,136,.28),0 0 55px rgba(255,77,157,.14)}
+  to{box-shadow:0 0 48px rgba(57,255,136,.58),0 0 95px rgba(255,77,157,.38)}
 }
 .video-frame-wrap iframe{
   position:absolute;inset:0;
   width:100%;height:100%;
   border:none;
+  z-index:2;
 }
-.close-video{
-  position:absolute;top:14px;right:16px;z-index:90;
-  width:38px;height:38px;border-radius:50%;
-  border:1.5px solid var(--pink);
-  background:rgba(40,0,20,.8);
-  color:#ff8fc0;
-  font-size:16px;font-weight:bold;
-  cursor:pointer;
-  display:grid;place-items:center;
-  backdrop-filter:blur(4px);
-  transition:all .2s;
+.video-frame-wrap:fullscreen{width:100vw;height:100vh;max-height:none;aspect-ratio:auto;border-radius:0}
+.video-frame-wrap:-webkit-full-screen{width:100vw;height:100vh;max-height:none;aspect-ratio:auto;border-radius:0}
+
+.p-corner{
+  position:absolute;width:22px;height:22px;
+  border-color:var(--green);
+  z-index:6;pointer-events:none;
+  opacity:.85;
+  filter:drop-shadow(0 0 6px var(--green));
+  animation:pCornerPulse 2s ease-in-out infinite alternate;
 }
-.close-video:hover{
-  background:rgba(255,77,157,.35);
-  transform:scale(1.08);
+@keyframes pCornerPulse{from{opacity:.55;transform:scale(.95)}to{opacity:1;transform:scale(1.06)}}
+.p-tl{top:8px;left:8px;border-top:2px solid;border-left:2px solid}
+.p-tr{top:8px;right:8px;border-top:2px solid;border-right:2px solid}
+.p-bl{bottom:8px;left:8px;border-bottom:2px solid;border-left:2px solid}
+.p-br{bottom:8px;right:8px;border-bottom:2px solid;border-right:2px solid}
+
+.player-fx{
+  position:absolute;inset:0;z-index:5;pointer-events:none;
+  overflow:hidden;border-radius:14px;
+}
+.player-fx,.player-fx *{pointer-events:none!important}
+
+.fx-laser{
+  position:absolute;left:0;right:0;top:4%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--green),#fff,var(--pink),transparent);
+  box-shadow:0 0 16px var(--green),0 0 28px var(--pink);
+  opacity:.5;
+  animation:videoLaser 5s ease-in-out infinite alternate;
+}
+@keyframes videoLaser{0%{top:4%}50%{top:50%;opacity:.35}100%{top:96%}}
+
+.fx-shine{
+  position:absolute;inset:-40%;
+  background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.14) 50%,rgba(57,255,136,.18) 54%,transparent 62%);
+  animation:fxShineMove 5.5s linear infinite;
+  mix-blend-mode:screen;
+}
+@keyframes fxShineMove{0%{transform:translateX(-45%)}100%{transform:translateX(45%)}}
+
+.fx-eq{
+  position:absolute;left:12px;right:12px;bottom:10px;
+  height:16px;display:flex;align-items:flex-end;gap:3px;
+  opacity:.65;
+}
+.fx-eq i{
+  flex:1;display:block;height:4px;border-radius:3px;
+  background:linear-gradient(180deg,var(--green),var(--pink));
+  box-shadow:0 0 8px rgba(57,255,136,.7);
+  animation:eqBounce 1.1s ease-in-out infinite alternate;
+}
+.fx-eq i:nth-child(2n){animation-duration:.85s;animation-delay:.15s}
+.fx-eq i:nth-child(3n){animation-duration:1.3s;animation-delay:.3s}
+@keyframes eqBounce{from{height:3px;opacity:.45}to{height:16px;opacity:1}}
+
+.fx-float{
+  position:absolute;bottom:-20px;
+  font-size:14px;color:var(--pink);
+  text-shadow:0 0 10px var(--pink);
+  animation:fxFloatUp linear infinite;
+  opacity:0;
+}
+@keyframes fxFloatUp{
+  0%{opacity:0;transform:translateY(0) scale(.6) rotate(0deg)}
+  15%{opacity:.9}
+  85%{opacity:.6}
+  100%{opacity:0;transform:translateY(-105%) scale(1.25) rotate(25deg)}
 }
 
-@media (orientation: portrait) and (max-width: 600px){
-  .video-frame-wrap{
-    width:100%;
-    aspect-ratio:9/16;
-    max-height:82vh;
-  }
+.player-loader{
+  position:absolute;inset:0;z-index:7;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:radial-gradient(circle,rgba(2,12,6,.95),rgba(0,0,0,.98));
+  color:var(--green);
+  font-size:10px;letter-spacing:2px;text-align:center;
+  transition:opacity .4s ease, visibility .4s ease;
+  padding:16px;
 }
+.player-loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loader-ring{
+  width:46px;height:46px;border-radius:50%;
+  border:2px solid rgba(57,255,136,.2);
+  border-top-color:var(--green);
+  border-right-color:var(--pink);
+  animation:spinLoader 1s linear infinite;
+  box-shadow:0 0 20px rgba(57,255,136,.35);
+}
+@keyframes spinLoader{to{transform:rotate(360deg)}}
 
 .hiddenWish{
   display:none;
@@ -461,11 +620,7 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
 @keyframes burst{
   0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0deg)}
   12%{opacity:1}
-  100%{
-    opacity:0;
-    transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy)))
-              scale(var(--sc)) rotate(var(--rot));
-  }
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(var(--sc)) rotate(var(--rot))}
 }
 
 .p-sticker{
@@ -504,14 +659,10 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
 
 .flash{
   position:fixed;inset:0;z-index:40;pointer-events:none;
-  background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),
-             rgba(57,255,136,.5),rgba(255,77,157,.3) 30%,transparent 62%);
+  background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),rgba(57,255,136,.5),rgba(255,77,157,.3) 30%,transparent 62%);
   animation:flashOut .9s ease-out forwards;
 }
-@keyframes flashOut{
-  0%{opacity:1}
-  100%{opacity:0}
-}
+@keyframes flashOut{0%{opacity:1}100%{opacity:0}}
 
 .ripple{
   position:absolute;border-radius:50%;pointer-events:none;
@@ -519,9 +670,7 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
   transform:translate(-50%,-50%) scale(0);
   animation:rippleOut .65s ease-out forwards;
 }
-@keyframes rippleOut{
-  to{transform:translate(-50%,-50%) scale(4.2);opacity:0}
-}
+@keyframes rippleOut{to{transform:translate(-50%,-50%) scale(4.2);opacity:0}}
 
 @media(max-height:700px){
   .wrap{padding-top:55px}
@@ -622,7 +771,6 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
       CLICK TO UNLOCK YOUR SURPRISE 💖
     </button>
 
-    <!-- VIDEO BUTTON -->
     <div class="reveal" style="--d:2.05s">
       <button class="video-btn" id="videoBtn">
         ▶ WATCH SURPRISE VIDEO 🎬
@@ -639,23 +787,58 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
     </div>
 
   </section>
+    <!-- ENHANCED HOLO VIDEO OVERLAY -->
+  <div class="video-overlay" id="videoOverlay" role="dialog" aria-modal="true" aria-label="Special Surprise Video">
+    <div class="holo-bg" aria-hidden="true"></div>
 
-  <!-- VIDEO OVERLAY -->
-  <div class="video-overlay" id="videoOverlay">
-    <button class="close-video" id="closeVideo" aria-label="Close video">✕</button>
-    <div class="video-frame-wrap">
-      <iframe id="videoFrame"
-              src=""
-              title="Special Surprise Video"
-              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              allowfullscreen
-              loading="lazy">
-      </iframe>
+    <div class="video-stage" id="videoStage">
+      <div class="player-topbar">
+        <div class="player-status">
+          <span class="rec-dot"></span>
+          <span>NOW PLAYING // HEART SIGNAL 2027</span>
+        </div>
+        <div class="player-actions">
+          <button class="p-btn" id="rotateVideo" title="Rotate / Landscape">↻ 90°</button>
+          <button class="p-btn" id="fsVideo" title="Fullscreen">⛶</button>
+          <button class="p-btn close-p" id="closeVideo" aria-label="Close video">✕</button>
+        </div>
+      </div>
+
+      <div class="video-frame-wrap" id="videoFrameWrap">
+        <div class="player-loader" id="playerLoader">
+          <div class="loader-ring"></div>
+          <span id="loaderText">DECRYPTING VIDEO STREAM...</span>
+        </div>
+
+        <iframe id="videoFrame"
+                src=""
+                title="Special Surprise Video"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowfullscreen
+                loading="lazy">
+        </iframe>
+
+        <!-- Animations ON TOP of Player -->
+        <div class="player-fx" id="playerFx" aria-hidden="true">
+          <div class="fx-laser"></div>
+          <div class="fx-shine"></div>
+          <div class="fx-eq">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+
+        <i class="p-corner p-tl"></i>
+        <i class="p-corner p-tr"></i>
+        <i class="p-corner p-bl"></i>
+        <i class="p-corner p-br"></i>
+      </div>
     </div>
   </div>
 
 </main>
-  <script>
+
+<script>
 (function(){
   "use strict";
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1099,43 +1282,171 @@ body{min-height:100svh;overflow:hidden;overflow-x:hidden}
       this.disabled = true;
     });
   })();
-
-  /* ---------- YOUTUBE VIDEO PLAYER (ON CLICK) ---------- */
+    /* ---------- ENHANCED HOLO YOUTUBE VIDEO PLAYER ---------- */
   (function(){
     var videoBtn = document.getElementById('videoBtn');
     var videoOverlay = document.getElementById('videoOverlay');
+    var videoStage = document.getElementById('videoStage');
+    var videoFrameWrap = document.getElementById('videoFrameWrap');
     var videoFrame = document.getElementById('videoFrame');
     var closeVideo = document.getElementById('closeVideo');
-    if (!videoBtn || !videoOverlay || !videoFrame || !closeVideo) return;
+    var rotateVideo = document.getElementById('rotateVideo');
+    var fsVideo = document.getElementById('fsVideo');
+    var playerLoader = document.getElementById('playerLoader');
+    var loaderText = document.getElementById('loaderText');
+    var playerFx = document.getElementById('playerFx');
+
+    if (!videoBtn || !videoOverlay || !videoFrame) return;
 
     var VIDEO_ID = 'AWZ90JQ2lRE';
     var EMBED_URL = 'https://www.youtube.com/embed/' + VIDEO_ID +
                     '?autoplay=1&playsinline=1&rel=0&modestbranding=1';
 
+    var loaderTimeout = null;
+    var floatTimer = null;
+
+    function spawnVideoFloats(){
+      if (!playerFx || reduce) return;
+      if (floatTimer) clearInterval(floatTimer);
+
+      var glyphs = ['♥','✦','✧','♡','⋆','✨'];
+      var colors = ['#ff4d9d','#39ff88','#ff8fc0','#ffffff'];
+
+      function makeOne(){
+        var s = document.createElement('span');
+        s.className = 'fx-float';
+        s.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+        s.style.left = (5 + Math.random() * 90) + '%';
+        s.style.fontSize = (10 + Math.random() * 10) + 'px';
+        var col = colors[Math.floor(Math.random() * colors.length)];
+        s.style.color = col;
+        s.style.textShadow = '0 0 10px ' + col;
+        var dur = 3.5 + Math.random() * 3.5;
+        s.style.animationDuration = dur + 's';
+        s.style.animationDelay = (Math.random() * 0.8) + 's';
+        playerFx.appendChild(s);
+        setTimeout(function(){ s.remove(); }, (dur + 1.2) * 1000);
+      }
+
+      for (var i = 0; i < 8; i++) setTimeout(makeOne, i * 260);
+      floatTimer = setInterval(makeOne, 850);
+    }
+
+    function clearVideoFloats(){
+      if (floatTimer){ clearInterval(floatTimer); floatTimer = null; }
+      if (playerFx){
+        var old = playerFx.querySelectorAll('.fx-float');
+        for (var i = 0; i < old.length; i++) old[i].remove();
+      }
+    }
+
+    function playOpenChime(){
+      try{
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        var ac = new AC();
+        var now = ac.currentTime;
+        [440, 660, 880].forEach(function(freq, i){
+          var o = ac.createOscillator(), g = ac.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(freq, now + i * 0.06);
+          g.gain.setValueAtTime(0.0001, now + i * 0.06);
+          g.gain.exponentialRampToValueAtTime(0.06, now + i * 0.06 + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.06 + 0.35);
+          o.connect(g); g.connect(ac.destination);
+          o.start(now + i * 0.06);
+          o.stop(now + i * 0.06 + 0.4);
+        });
+      }catch(e){}
+    }
+
     function openVideo(){
-      videoFrame.src = EMBED_URL;
       videoOverlay.classList.add('active');
-      document.body.style.overflow = 'hidden';
+
+      if (videoStage) videoStage.classList.remove('rotate-mode');
+      if (rotateVideo) rotateVideo.textContent = '↻ 90°';
+
+      if (playerLoader){
+        playerLoader.classList.remove('hide');
+        if (loaderText) loaderText.textContent = 'DECRYPTING VIDEO STREAM...';
+      }
+
+      videoFrame.src = EMBED_URL;
+
+      if (loaderTimeout) clearTimeout(loaderTimeout);
+      loaderTimeout = setTimeout(function(){
+        if (playerLoader) playerLoader.classList.add('hide');
+      }, 1800);
+
+      videoFrame.onload = function(){
+        if (playerLoader) playerLoader.classList.add('hide');
+      };
+
+      spawnVideoFloats();
+      playOpenChime();
     }
 
     function closeVideoFn(){
       videoOverlay.classList.remove('active');
       videoFrame.src = '';
-      document.body.style.overflow = '';
+      clearVideoFloats();
+      if (loaderTimeout){ clearTimeout(loaderTimeout); loaderTimeout = null; }
+
+      if (videoStage) videoStage.classList.remove('rotate-mode');
+      if (rotateVideo) rotateVideo.textContent = '↻ 90°';
+
+      if (document.fullscreenElement && document.exitFullscreen){
+        document.exitFullscreen().catch(function(){});
+      }
+      if (document.webkitFullscreenElement && document.webkitExitFullscreen){
+        document.webkitExitFullscreen();
+      }
     }
 
     videoBtn.addEventListener('click', openVideo);
-    closeVideo.addEventListener('click', closeVideoFn);
+    if (closeVideo) closeVideo.addEventListener('click', closeVideoFn);
+
+    if (rotateVideo && videoStage){
+      rotateVideo.addEventListener('click', function(){
+        var on = videoStage.classList.toggle('rotate-mode');
+        rotateVideo.textContent = on ? '↺ Reset' : '↻ 90°';
+
+        if (on && screen.orientation && screen.orientation.lock){
+          screen.orientation.lock('landscape').catch(function(){});
+        }
+      });
+    }
+
+    if (fsVideo && videoFrameWrap){
+      fsVideo.addEventListener('click', function(){
+        if (document.fullscreenElement || document.webkitFullscreenElement){
+          if (document.exitFullscreen) document.exitFullscreen().catch(function(){});
+          if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        } else {
+          if (videoFrameWrap.requestFullscreen){
+            videoFrameWrap.requestFullscreen().catch(function(){});
+          } else if (videoFrameWrap.webkitRequestFullscreen){
+            videoFrameWrap.webkitRequestFullscreen();
+          }
+          if (screen.orientation && screen.orientation.lock){
+            screen.orientation.lock('landscape').catch(function(){});
+          }
+        }
+      });
+    }
 
     videoOverlay.addEventListener('click', function(e){
-      if (e.target === videoOverlay) closeVideoFn();
-    });
-
-    document.addEventListener('keydown', function(e){
-      if (e.key === 'Escape' && videoOverlay.classList.contains('active')) {
+      if (e.target === videoOverlay || e.target.classList.contains('holo-bg')){
         closeVideoFn();
       }
     });
+
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && videoOverlay.classList.contains('active')){
+        closeVideoFn();
+      }
+    });
+
   })();
 
 })();
